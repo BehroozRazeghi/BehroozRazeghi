@@ -15,26 +15,36 @@ I am a researcher and engineer with a background in electrical engineering, math
 
 ## Selected Research
 
-| Project | Objective | Links |
-| :--- | :--- | :--- |
-| **DP-SPIN** | Summarize private text collections from a differentially private semantic plan, without giving the language model access to the protected records | [Paper](https://arxiv.org/abs/2609.16283) · [Code](https://github.com/BehroozRazeghi/dp-spin) |
-| **ScoreShield** | Release cosine similarity scores and Gram matrices under differential privacy while keeping them geometrically valid | [Paper](https://arxiv.org/abs/2607.25041) · [Code](https://github.com/BehroozRazeghi/scoreshield) |
-| **Deep Privacy Funnel** | Learn face representations that limit leakage of sensitive attributes while preserving recognition utility | [Paper](https://arxiv.org/abs/2404.02696) · [Code](https://github.com/BehroozRazeghi/DeepPrivacyFunnelModel) |
-| **Bottlenecks CLUB** | Unify the trade-offs among representation complexity, information leakage, and utility in one framework | [Paper](https://arxiv.org/abs/2207.04895) · [Code](https://github.com/BehroozRazeghi/Bottlenecks-CLUB) |
-| **Soft GRAND** | Characterize decoding reliability when the channel is uncertain and the decoder's noise model may be wrong | [Paper](https://arxiv.org/abs/2609.29688) · [Results](https://github.com/BehroozRazeghi/soft-grand-channel-uncertainty) |
+### DP-SPIN
 
-## Selected Software
+A summary of private text, such as complaints or reviews, can reveal information about individual records. DP-SPIN first releases a differentially private plan: a list of themes with noisy weights. A language model or a template then writes the summary from the plan alone, so the summary has the same privacy guarantee as the plan.
 
-| Project | Description |
-| :--- | :--- |
-| [Document Intelligence](https://github.com/BehroozRazeghi/document-intelligence) | Contract field and clause extraction, with every value checked against a verbatim quote from the source |
-| [Enterprise Search](https://github.com/BehroozRazeghi/enterprise-search) | Hybrid retrieval and question answering over workplace documents, with verified citations |
-| [Conversation Intelligence](https://github.com/BehroozRazeghi/conversation-intelligence) | Speaker-attributed meeting transcripts and structured records linked to their source turns |
-| [Sovereign AI Engine](https://github.com/BehroozRazeghi/sovereign-ai-engine) | Fine-tuning, quantization, and self-hosted serving of open-weight language models |
-| [Autonomous Agent](https://github.com/BehroozRazeghi/autonomous-agent) | Runtime for tool-calling agents with guardrails in code, human approval, and crash recovery |
-| [Private Feedback Intelligence](https://github.com/BehroozRazeghi/private-feedback-intelligence) | Feedback theme counts released under user-level differential privacy |
-| [SavoRoute](https://github.com/BehroozRazeghi/savoroute) | Restaurant and recipe retrieval with preference-based reranking |
+[Paper](https://arxiv.org/abs/2609.16283) · [Code](https://github.com/BehroozRazeghi/dp-spin)
+
+### ScoreShield
+
+Systems for search and face recognition return similarity scores between embeddings, and these scores can reveal whether a particular record is in the database. ScoreShield releases them with differential privacy: it adds calibrated Gaussian noise, then projects the result onto the set of valid cosine similarities.
+
+[Paper](https://arxiv.org/abs/2607.25041) · [Code](https://github.com/BehroozRazeghi/scoreshield)
+
+### Deep Privacy Funnel
+
+Face recognition embeddings can encode attributes such as gender or race in addition to identity. This work trains discriminative and generative models that limit the information an embedding carries about a chosen attribute, with a parameter that controls the trade-off against utility.
+
+[Paper](https://arxiv.org/abs/2404.02696) · [Code](https://github.com/BehroozRazeghi/DeepPrivacyFunnelModel)
+
+### Bottlenecks CLUB
+
+A learned representation can be described by three quantities: how much information it keeps about the data (complexity), about a sensitive attribute (leakage), and about the task (utility). CLUB optimizes utility and leakage under a complexity constraint, and includes the information bottleneck and the privacy funnel as special cases.
+
+[Paper](https://arxiv.org/abs/2207.04895) · [Code](https://github.com/BehroozRazeghi/Bottlenecks-CLUB)
+
+### Soft GRAND under Channel Uncertainty
+
+Guessing Random Additive Noise Decoding (GRAND) corrects transmission errors by testing candidate noise patterns, most likely first, until it finds a valid codeword. When the channel is not known exactly, the most likely order is ambiguous. This work derives a testing order that is minimax over the possible channels for a rank-based criterion, and gives conditions under which the error exponent of the known-channel order is preserved.
+
+[Paper](https://arxiv.org/abs/2609.29688) · [Data](https://github.com/BehroozRazeghi/soft-grand-channel-uncertainty)
 
 ## Contact
 
-For research inquiries and collaborations, please contact me at **behrooz [dot] razeghi [at] gmail [dot] com**.
+For research inquiries and collaborations: **behrooz [dot] razeghi [at] gmail [dot] com**
